@@ -1,0 +1,13 @@
+{
+  "name": "executive-decision-toolkit",
+  "private": false,
+  "type": "module",
+  "description": "Tested, explainable portfolio decision algorithms with no runtime dependencies.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js"
+  }
+}
