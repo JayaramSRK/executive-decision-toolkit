@@ -16,6 +16,9 @@ test("weighted scoring ranks initiatives and rejects weights that do not total 1
   ], { fit: 40, value: 35, readiness: 25 });
   assert.equal(ranked[0].name, "AI pilot");
   assert.ok(Math.abs(ranked[0].score - 4.15) < 1e-12);
+  assert.doesNotThrow(() => scoreInitiatives([
+    { name: "Rounded weights", fit: 4, value: 3, readiness: 5 }
+  ], { fit: 33.3333333333, value: 33.3333333333, readiness: 33.3333333333 }));
   assert.throws(() => scoreInitiatives([
     { name: "Initiative", fit: 1, value: 1, readiness: 1 }
   ], { fit: 50, value: 25, readiness: 20 }), /total 100/);
