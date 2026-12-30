@@ -10,7 +10,8 @@ export function scoreInitiatives(initiatives, weights) {
       throw new RangeError(`Weight ${criterion} must be between 0 and 100.`);
     }
   }
-  if (criteria.reduce((sum, criterion) => sum + weights[criterion], 0) !== 100) {
+  const weightTotal = criteria.reduce((sum, criterion) => sum + weights[criterion], 0);
+  if (Math.abs(weightTotal - 100) > 1e-9) {
     throw new RangeError("Scoring weights must total 100%.");
   }
   return initiatives.map((initiative) => {
